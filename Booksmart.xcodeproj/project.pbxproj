@@ -1,0 +1,663 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BA0000010000000000000001 /* BooksmartApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000001 /* BooksmartApp.swift */; };
+		BA0000010000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000002 /* ContentView.swift */; };
+		BA0000010000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000003 /* Assets.xcassets */; };
+		BA0000010000000000000004 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000004 /* Preview Assets.xcassets */; };
+		BA0000010000000000000005 /* BooksmartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000005 /* BooksmartTests.swift */; };
+		BA0000010000000000000006 /* BooksmartUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000006 /* BooksmartUITests.swift */; };
+		BA0000010000000000000007 /* BooksmartUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000007 /* BooksmartUITestsLaunchTests.swift */; };
+		BA0000010000000000000008 /* PersistenceController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000008 /* PersistenceController.swift */; };
+		BA0000010000000000000009 /* Book+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000009 /* Book+CoreDataClass.swift */; };
+		BA000001000000000000000A /* Book+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000A /* Book+CoreDataProperties.swift */; };
+		BA000001000000000000000B /* BookListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000B /* BookListView.swift */; };
+		BA000001000000000000000C /* BookDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000C /* BookDetailView.swift */; };
+		BA000001000000000000000D /* AddBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000D /* AddBookView.swift */; };
+		BA000001000000000000000E /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000E /* BarcodeScannerView.swift */; };
+		BA000001000000000000000F /* GoogleBooksService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA000000000000000000000F /* GoogleBooksService.swift */; };
+		BA0000010000000000000010 /* Booksmart.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = BA0000000000000000000010 /* Booksmart.xcdatamodeld */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		BA0000020000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA0000040000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA0000030000000000000001;
+			remoteInfo = Booksmart;
+		};
+		BA0000020000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BA0000040000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA0000030000000000000001;
+			remoteInfo = Booksmart;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		BA0000030000000000000002 /* Booksmart.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Booksmart.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA0000000000000000000001 /* BooksmartApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksmartApp.swift; sourceTree = "<group>"; };
+		BA0000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BA0000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BA0000000000000000000004 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		BA0000030000000000000003 /* BooksmartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BooksmartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA0000000000000000000005 /* BooksmartTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksmartTests.swift; sourceTree = "<group>"; };
+		BA0000030000000000000004 /* BooksmartUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BooksmartUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA0000000000000000000006 /* BooksmartUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksmartUITests.swift; sourceTree = "<group>"; };
+		BA0000000000000000000007 /* BooksmartUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksmartUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		BA0000000000000000000008 /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
+		BA0000000000000000000009 /* Book+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Book+CoreDataClass.swift"; sourceTree = "<group>"; };
+		BA000000000000000000000A /* Book+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Book+CoreDataProperties.swift"; sourceTree = "<group>"; };
+		BA000000000000000000000B /* BookListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListView.swift; sourceTree = "<group>"; };
+		BA000000000000000000000C /* BookDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookDetailView.swift; sourceTree = "<group>"; };
+		BA000000000000000000000D /* AddBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddBookView.swift; sourceTree = "<group>"; };
+		BA000000000000000000000E /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		BA000000000000000000000F /* GoogleBooksService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleBooksService.swift; sourceTree = "<group>"; };
+		BA0000000000000000000010 /* Booksmart.xcdatamodeld */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Booksmart.xcdatamodeld; sourceTree = "<group>"; };
+		BA0000000000000000000011 /* Booksmart.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Booksmart.xcdatamodel; sourceTree = "<group>"; };
+		BA0000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BA0000050000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000050000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000050000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BA0000060000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				BA0000060000000000000002 /* Booksmart */,
+				BA0000060000000000000003 /* BooksmartTests */,
+				BA0000060000000000000004 /* BooksmartUITests */,
+				BA0000060000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000002 /* Booksmart */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000000000000000000001 /* BooksmartApp.swift */,
+				BA0000000000000000000002 /* ContentView.swift */,
+				BA0000060000000000000007 /* Views */,
+				BA0000060000000000000008 /* Models */,
+				BA0000060000000000000009 /* Services */,
+				BA0000000000000000000003 /* Assets.xcassets */,
+				BA0000000000000000000012 /* Info.plist */,
+				BA0000000000000000000010 /* Booksmart.xcdatamodeld */,
+				BA0000060000000000000006 /* Preview Content */,
+			);
+			path = Booksmart;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000003 /* BooksmartTests */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000000000000000000005 /* BooksmartTests.swift */,
+			);
+			path = BooksmartTests;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000004 /* BooksmartUITests */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000000000000000000006 /* BooksmartUITests.swift */,
+				BA0000000000000000000007 /* BooksmartUITestsLaunchTests.swift */,
+			);
+			path = BooksmartUITests;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000030000000000000002 /* Booksmart.app */,
+				BA0000030000000000000003 /* BooksmartTests.xctest */,
+				BA0000030000000000000004 /* BooksmartUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000006 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000000000000000000004 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BA000000000000000000000B /* BookListView.swift */,
+				BA000000000000000000000C /* BookDetailView.swift */,
+				BA000000000000000000000D /* AddBookView.swift */,
+				BA000000000000000000000E /* BarcodeScannerView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000008 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BA0000000000000000000008 /* PersistenceController.swift */,
+				BA0000000000000000000009 /* Book+CoreDataClass.swift */,
+				BA000000000000000000000A /* Book+CoreDataProperties.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BA0000060000000000000009 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BA000000000000000000000F /* GoogleBooksService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BA0000030000000000000001 /* Booksmart */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA00000F0000000000000001 /* Build configuration list for PBXNativeTarget "Booksmart" */;
+			buildPhases = (
+				BA0000080000000000000001 /* Sources */,
+				BA0000050000000000000001 /* Frameworks */,
+				BA0000080000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Booksmart;
+			productName = Booksmart;
+			productReference = BA0000030000000000000002 /* Booksmart.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BA0000030000000000000005 /* BooksmartTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA00000F0000000000000002 /* Build configuration list for PBXNativeTarget "BooksmartTests" */;
+			buildPhases = (
+				BA0000080000000000000003 /* Sources */,
+				BA0000050000000000000002 /* Frameworks */,
+				BA0000080000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA0000090000000000000001 /* PBXTargetDependency */,
+			);
+			name = BooksmartTests;
+			productName = BooksmartTests;
+			productReference = BA0000030000000000000003 /* BooksmartTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BA0000030000000000000006 /* BooksmartUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BA00000F0000000000000003 /* Build configuration list for PBXNativeTarget "BooksmartUITests" */;
+			buildPhases = (
+				BA0000080000000000000005 /* Sources */,
+				BA0000050000000000000003 /* Frameworks */,
+				BA0000080000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BA0000090000000000000002 /* PBXTargetDependency */,
+			);
+			name = BooksmartUITests;
+			productName = BooksmartUITests;
+			productReference = BA0000030000000000000004 /* BooksmartUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BA0000040000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					BA0000030000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					BA0000030000000000000005 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = BA0000030000000000000001;
+					};
+					BA0000030000000000000006 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = BA0000030000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = BA00000A0000000000000001 /* Build configuration list for PBXProject "Booksmart" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = BA0000060000000000000001;
+			productRefGroup = BA0000060000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA0000030000000000000001 /* Booksmart */,
+				BA0000030000000000000005 /* BooksmartTests */,
+				BA0000030000000000000006 /* BooksmartUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BA0000080000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA0000010000000000000004 /* Preview Assets.xcassets in Resources */,
+				BA0000010000000000000003 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000080000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000080000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BA0000080000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA0000010000000000000002 /* ContentView.swift in Sources */,
+				BA0000010000000000000001 /* BooksmartApp.swift in Sources */,
+				BA0000010000000000000008 /* PersistenceController.swift in Sources */,
+				BA0000010000000000000009 /* Book+CoreDataClass.swift in Sources */,
+				BA000001000000000000000A /* Book+CoreDataProperties.swift in Sources */,
+				BA000001000000000000000B /* BookListView.swift in Sources */,
+				BA000001000000000000000C /* BookDetailView.swift in Sources */,
+				BA000001000000000000000D /* AddBookView.swift in Sources */,
+				BA000001000000000000000E /* BarcodeScannerView.swift in Sources */,
+				BA000001000000000000000F /* GoogleBooksService.swift in Sources */,
+				BA0000010000000000000010 /* Booksmart.xcdatamodeld in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000080000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA0000010000000000000005 /* BooksmartTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA0000080000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA0000010000000000000007 /* BooksmartUITestsLaunchTests.swift in Sources */,
+				BA0000010000000000000006 /* BooksmartUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BA0000090000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA0000030000000000000001 /* Booksmart */;
+			targetProxy = BA0000020000000000000001 /* PBXContainerItemProxy */;
+		};
+		BA0000090000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA0000030000000000000001 /* Booksmart */;
+			targetProxy = BA0000020000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		BA00000B0000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BA00000B0000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BA0000070000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Booksmart/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Booksmart;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA00000C0000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"Booksmart/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Booksmart;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BA0000070000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BooksmartTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Booksmart.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Booksmart";
+			};
+			name = Debug;
+		};
+		BA00000D0000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BooksmartTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Booksmart.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Booksmart";
+			};
+			name = Release;
+		};
+		BA0000070000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BooksmartUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Booksmart;
+			};
+			name = Debug;
+		};
+		BA00000E0000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.BooksmartUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Booksmart;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		BA00000A0000000000000001 /* Build configuration list for PBXProject "Booksmart" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA00000B0000000000000001 /* Debug */,
+				BA00000B0000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA00000F0000000000000001 /* Build configuration list for PBXNativeTarget "Booksmart" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0000070000000000000001 /* Debug */,
+				BA00000C0000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA00000F0000000000000002 /* Build configuration list for PBXNativeTarget "BooksmartTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0000070000000000000002 /* Debug */,
+				BA00000D0000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BA00000F0000000000000003 /* Build configuration list for PBXNativeTarget "BooksmartUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA0000070000000000000003 /* Debug */,
+				BA00000E0000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		BA0000000000000000000010 /* Booksmart.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				BA0000000000000000000011 /* Booksmart.xcdatamodel */,
+			);
+			currentVersion = BA0000000000000000000011 /* Booksmart.xcdatamodel */;
+			path = Booksmart.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = BA0000040000000000000001 /* Project object */;
+}
