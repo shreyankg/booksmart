@@ -24,6 +24,12 @@ struct PersistenceController {
         }
         return result
     }()
+    
+    // Test persistence controller with clean in-memory store for UI tests
+    static var testing: PersistenceController = {
+        let result = PersistenceController(inMemory: true)
+        return result
+    }()
 
     let container: NSPersistentContainer
 

@@ -93,13 +93,17 @@ struct BookDetailView: View {
                     Button("Edit") {
                         showingEditSheet = true
                     }
+                    .accessibilityIdentifier("EditMenuButton")
                     
                     Button("Delete", role: .destructive) {
                         showingDeleteAlert = true
                     }
+                    .accessibilityIdentifier("DeleteMenuButton")
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
+                .accessibilityLabel("More")
+                .accessibilityIdentifier("MoreButton")
             }
         }
         .sheet(isPresented: $showingEditSheet) {
@@ -108,9 +112,11 @@ struct BookDetailView: View {
         }
         .alert("Delete Book", isPresented: $showingDeleteAlert) {
             Button("Cancel", role: .cancel) { }
+                .accessibilityIdentifier("DeleteCancelButton")
             Button("Delete", role: .destructive) {
                 deleteBook()
             }
+            .accessibilityIdentifier("DeleteConfirmButton")
         } message: {
             Text("Are you sure you want to delete this book? This action cannot be undone.")
         }

@@ -35,17 +35,21 @@ struct AddBookView: View {
             Form {
                 Section(header: Text("Book Information")) {
                     TextField("Title", text: $title)
+                        .accessibilityIdentifier("TitleField")
                     TextField("Author", text: $author)
+                        .accessibilityIdentifier("AuthorField")
                     
                     HStack {
                         TextField("ISBN", text: $isbn)
                             .keyboardType(.numberPad)
+                            .accessibilityIdentifier("ISBNField")
                         
                         Button("Scan") {
                             showingScanner = true
                         }
                         .buttonStyle(.bordered)
                         .disabled(isLoadingFromISBN)
+                        .accessibilityIdentifier("ScanButton")
                         
                         if !isbn.isEmpty && !isEditing {
                             Button("Lookup") {
@@ -90,6 +94,7 @@ struct AddBookView: View {
                     Button("Cancel") {
                         dismiss()
                     }
+                    .accessibilityIdentifier("CancelButton")
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -97,6 +102,7 @@ struct AddBookView: View {
                         saveBook()
                     }
                     .disabled(title.isEmpty || author.isEmpty)
+                    .accessibilityIdentifier("SaveButton")
                 }
             }
             .onAppear {
@@ -254,6 +260,7 @@ struct ScannerModalView: View {
                         dismiss()
                     }
                     .foregroundColor(.white)
+                    .accessibilityIdentifier("ScannerCancelButton")
                 }
             }
         }

@@ -35,12 +35,14 @@ struct BookListView: View {
                         Text("No Books Yet")
                             .font(.title2)
                             .fontWeight(.medium)
+                            .accessibilityIdentifier("EmptyStateTitle")
                         
                         Text("Add your first book by tapping the + button or scanning a barcode")
                             .font(.body)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal)
+                            .accessibilityIdentifier("EmptyStateSubtitle")
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Color(UIColor.systemBackground))
@@ -50,13 +52,20 @@ struct BookListView: View {
                             NavigationLink(destination: BookDetailView(book: book)) {
                                 BookRowView(book: book)
                             }
+                            .accessibilityIdentifier("BookCell_\(book.title ?? "Unknown")")
+                            .accessibilityElement(children: .contain)
                         }
                         .onDelete(perform: deleteBooks)
                     }
+                    .accessibilityIdentifier("BooksList")
                     .searchable(text: $searchText, prompt: "Search books...")
+                    .searchSuggestions {
+                        // Empty for now, but enables better accessibility
+                    }
                 }
             }
             .navigationTitle("My Library")
+            .navigationBarTitleDisplayMode(.large)
             .toolbar(content: toolbarContent)
             .sheet(isPresented: $showingAddBook) {
                 AddBookView()
@@ -73,6 +82,8 @@ struct BookListView: View {
             }) {
                 Image(systemName: "plus")
             }
+            .accessibilityLabel("Add")
+            .accessibilityIdentifier("AddBookButton")
         }
         
         if !books.isEmpty {
@@ -119,6 +130,7 @@ struct BookRowView: View {
                 Text(book.title ?? "Unknown Title")
                     .font(.headline)
                     .lineLimit(2)
+                    .accessibilityIdentifier(book.title ?? "Unknown Title")
                 
                 Text(book.author ?? "Unknown Author")
                     .font(.subheadline)
@@ -141,6 +153,8 @@ struct BookRowView: View {
             Spacer()
         }
         .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(book.title ?? "Unknown Title") by \(book.author ?? "Unknown Author")")
     }
 }
 
