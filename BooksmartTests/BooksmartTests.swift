@@ -37,7 +37,7 @@ final class BooksmartTests: XCTestCase {
     
     func testBookSave() throws {
         // Given
-        let book = Book(context: context, title: "Test Book", author: "Test Author", isbn: "9781234567890")
+        _ = Book(context: context, title: "Test Book", author: "Test Author", isbn: "9781234567890")
         
         // When
         try context.save()
@@ -89,8 +89,8 @@ final class BooksmartTests: XCTestCase {
     
     func testBookFetchRequest() throws {
         // Given
-        let book1 = Book(context: context, title: "Book A", author: "Author A", isbn: "9781111111111")
-        let book2 = Book(context: context, title: "Book B", author: "Author B", isbn: "9782222222222")
+        _ = Book(context: context, title: "Book A", author: "Author A", isbn: "9781111111111")
+        _ = Book(context: context, title: "Book B", author: "Author B", isbn: "9782222222222")
         try context.save()
         
         // When
@@ -186,11 +186,105 @@ final class BooksmartTests: XCTestCase {
         }
     }
     
+    // MARK: - Barcode Scanner Tests
+    
+    func testBarcodeScannerViewInitialization() {
+        // Given
+        let scannedCode = ""
+        let isScanning = true
+        var callbackExecuted = false
+        
+        // When
+        let barcodeScannerView = BarcodeScannerView(
+            scannedCode: .constant(scannedCode),
+            isScanning: .constant(isScanning)
+        ) { code in
+            callbackExecuted = true
+        }
+        
+        // Then
+        XCTAssertNotNil(barcodeScannerView)
+        
+        // Test callback execution
+        barcodeScannerView.onCodeScanned("test")
+        XCTAssertTrue(callbackExecuted)
+    }
+    
+    func testBarcodeScannerCoordinator() {
+        // Given
+        var receivedCode = ""
+        let scanningState = true
+        let barcodeScannerView = BarcodeScannerView(
+            scannedCode: .constant(""),
+            isScanning: .constant(scanningState)
+        ) { code in
+            receivedCode = code
+        }
+        let coordinator = barcodeScannerView.makeCoordinator()
+        let testCode = "9781234567890"
+        
+        // When
+        coordinator.didScanBarcode(testCode)
+        
+        // Then
+        XCTAssertEqual(receivedCode, testCode)
+        XCTAssertNotNil(coordinator)
+    }
+    
+    func testBarcodeScannerViewController() {
+        // Given
+        let viewController = BarcodeScannerViewController()
+        let mockDelegate = MockBarcodeScannerDelegate()
+        viewController.delegate = mockDelegate
+        
+        // When
+        viewController.viewDidLoad()
+        
+        // Then
+        XCTAssertNotNil(viewController.view)
+        XCTAssertNotNil(viewController.delegate)
+        XCTAssertTrue(viewController.delegate === mockDelegate)
+    }
+    
+    func testCameraPermissionInfoPlistKeys() {
+        // Given
+        let bundle = Bundle.main
+        
+        // When
+        let cameraUsageDescription = bundle.object(forInfoDictionaryKey: "NSCameraUsageDescription") as? String
+        let bundleIdentifier = bundle.bundleIdentifier
+        
+        // Then
+        XCTAssertNotNil(cameraUsageDescription, "NSCameraUsageDescription should be present in Info.plist")
+        XCTAssertFalse(cameraUsageDescription?.isEmpty ?? true, "Camera usage description should not be empty")
+        XCTAssertTrue(cameraUsageDescription?.contains("barcode") ?? false, "Usage description should mention barcode scanning")
+        XCTAssertNotNil(bundleIdentifier, "Bundle identifier should be present")
+    }
+    
+    func testInfoPlistRequiredKeys() {
+        // Given
+        let bundle = Bundle.main
+        let requiredKeys = [
+            "CFBundleIdentifier",
+            "CFBundleExecutable", 
+            "CFBundleName",
+            "CFBundleVersion",
+            "CFBundleShortVersionString",
+            "NSCameraUsageDescription"
+        ]
+        
+        // When & Then
+        for key in requiredKeys {
+            let value = bundle.object(forInfoDictionaryKey: key)
+            XCTAssertNotNil(value, "\(key) should be present in Info.plist")
+        }
+    }
+    
     // MARK: - Edge Cases
     
     func testBookWithEmptyValues() throws {
         // Given
-        let book = Book(context: context, title: "", author: "", isbn: "")
+        _ = Book(context: context, title: "", author: "", isbn: "")
         
         // When
         try context.save()
@@ -231,7 +325,7 @@ final class BooksmartTests: XCTestCase {
         let longISBN = String(repeating: "1", count: 50)
         
         // When
-        let book = Book(context: context, title: longTitle, author: longAuthor, isbn: longISBN)
+        _ = Book(context: context, title: longTitle, author: longAuthor, isbn: longISBN)
         try context.save()
         
         // Then
@@ -242,5 +336,15 @@ final class BooksmartTests: XCTestCase {
         XCTAssertEqual(books.first?.title, longTitle)
         XCTAssertEqual(books.first?.author, longAuthor)
         XCTAssertEqual(books.first?.isbn, longISBN)
+    }
+}
+
+// MARK: - Mock Objects for Testing
+
+class MockBarcodeScannerDelegate: BarcodeScannerDelegate {
+    var scannedCodes: [String] = []
+    
+    func didScanBarcode(_ code: String) {
+        scannedCodes.append(code)
     }
 }

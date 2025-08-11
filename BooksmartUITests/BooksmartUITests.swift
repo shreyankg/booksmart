@@ -225,6 +225,8 @@ final class BooksmartUITests: XCTestCase {
     func testSearchFunctionality_DISABLED() throws {
         throw XCTSkip("Disabled due to SwiftUI SearchField automation limitations")
         
+        // Code below is unreachable due to throw above, but kept for reference
+        /*
         // First create multiple books
         createTestBook()
         createSecondTestBook()
@@ -257,6 +259,7 @@ final class BooksmartUITests: XCTestCase {
         // Verify all books are shown again
         XCTAssertTrue(app.cells.containing(.staticText, identifier: "Test Book Title").element.exists)
         XCTAssertTrue(app.cells.containing(.staticText, identifier: "Another Book").element.exists)
+        */
     }
     
     // MARK: - Scanner Tests
@@ -279,6 +282,143 @@ final class BooksmartUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Add Book"].exists)
     }
     
+    func testCameraPermissionFlow() throws {
+        // Navigate to Add Book screen
+        app.buttons["AddBookButton"].tap()
+        
+        // Tap Scan button to trigger camera permission
+        app.buttons["ScanButton"].tap()
+        
+        // Check if camera permission alert appears (this may or may not happen depending on simulator state)
+        let permissionAlert = app.alerts.firstMatch
+        if permissionAlert.waitForExistence(timeout: 3) {
+            // If permission alert appears, grant it
+            let allowButton = permissionAlert.buttons["Allow"]
+            if allowButton.exists {
+                allowButton.tap()
+            }
+        }
+        
+        // Verify scanner screen appears after permission is handled
+        XCTAssertTrue(app.navigationBars["Scan Barcode"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Scan a barcode"].exists)
+        XCTAssertTrue(app.staticTexts["Position the barcode within the frame"].exists)
+    }
+    
+    func testScannerViewElements() throws {
+        // Navigate to scanner
+        app.buttons["AddBookButton"].tap()
+        app.buttons["ScanButton"].tap()
+        
+        // Handle potential permission alert
+        let permissionAlert = app.alerts.firstMatch
+        if permissionAlert.waitForExistence(timeout: 3) {
+            let allowButton = permissionAlert.buttons["Allow"]
+            if allowButton.exists {
+                allowButton.tap()
+            }
+        }
+        
+        // Wait for scanner to load
+        XCTAssertTrue(app.navigationBars["Scan Barcode"].waitForExistence(timeout: 5))
+        
+        // Verify scanner UI elements are present
+        XCTAssertTrue(app.staticTexts["Scan a barcode"].exists)
+        XCTAssertTrue(app.staticTexts["Position the barcode within the frame"].exists)
+        
+        // Test scanner cancellation
+        app.buttons["ScannerCancelButton"].tap()
+        XCTAssertTrue(app.navigationBars["Add Book"].waitForExistence(timeout: 5))
+    }
+    
+    func testScannerCameraViewPresence() throws {
+        // Navigate to scanner
+        app.buttons["AddBookButton"].tap()
+        app.buttons["ScanButton"].tap()
+        
+        // Handle potential permission alert
+        let permissionAlert = app.alerts.firstMatch
+        if permissionAlert.waitForExistence(timeout: 3) {
+            let allowButton = permissionAlert.buttons["Allow"]
+            if allowButton.exists {
+                allowButton.tap()
+            }
+        }
+        
+        // Wait for scanner to load
+        XCTAssertTrue(app.navigationBars["Scan Barcode"].waitForExistence(timeout: 5))
+        
+        // In simulator, camera view may be empty/gray, but UI should still be present
+        // We can't easily test actual barcode scanning in simulator due to camera limitations
+        XCTAssertTrue(app.staticTexts["Scan a barcode"].exists)
+        
+        // The camera preview area should be present (even if empty in simulator)
+        // We verify this by checking the scanner is in a functional state
+        let cancelButton = app.buttons["ScannerCancelButton"]
+        XCTAssertTrue(cancelButton.exists)
+        XCTAssertTrue(cancelButton.isEnabled)
+    }
+    
+    func testScannerPermissionHandling() throws {
+        // This test verifies the scanner handles permission states gracefully
+        // Navigate to scanner multiple times to test permission caching
+        
+        for i in 1...3 {
+            app.buttons["AddBookButton"].tap()
+            app.buttons["ScanButton"].tap()
+            
+            // First time might show permission alert, subsequent times should not
+            if i == 1 {
+                let permissionAlert = app.alerts.firstMatch
+                if permissionAlert.waitForExistence(timeout: 3) {
+                    let allowButton = permissionAlert.buttons["Allow"]
+                    if allowButton.exists {
+                        allowButton.tap()
+                    }
+                }
+            }
+            
+            // Scanner should load successfully each time
+            XCTAssertTrue(app.navigationBars["Scan Barcode"].waitForExistence(timeout: 5))
+            
+            // Cancel and return to add book screen
+            app.buttons["ScannerCancelButton"].tap()
+            XCTAssertTrue(app.navigationBars["Add Book"].waitForExistence(timeout: 5))
+            
+            // Cancel add book to return to main screen
+            app.buttons["CancelButton"].tap()
+            XCTAssertTrue(app.navigationBars["My Library"].waitForExistence(timeout: 5))
+        }
+    }
+    
+    func testScannerErrorHandling() throws {
+        // Test scanner behavior when camera is unavailable (common in simulator)
+        app.buttons["AddBookButton"].tap()
+        app.buttons["ScanButton"].tap()
+        
+        // Handle permission if needed
+        let permissionAlert = app.alerts.firstMatch
+        if permissionAlert.waitForExistence(timeout: 3) {
+            let allowButton = permissionAlert.buttons["Allow"]
+            if allowButton.exists {
+                allowButton.tap()
+            }
+        }
+        
+        // Scanner should still load even if camera is unavailable
+        XCTAssertTrue(app.navigationBars["Scan Barcode"].waitForExistence(timeout: 5))
+        
+        // UI elements should be present and functional
+        XCTAssertTrue(app.staticTexts["Scan a barcode"].exists)
+        let cancelButton = app.buttons["ScannerCancelButton"]
+        XCTAssertTrue(cancelButton.exists)
+        XCTAssertTrue(cancelButton.isEnabled)
+        
+        // Should be able to cancel without issues
+        cancelButton.tap()
+        XCTAssertTrue(app.navigationBars["Add Book"].waitForExistence(timeout: 5))
+    }
+    
     // MARK: - Performance Tests
     
     func testLaunchPerformance() throws {
@@ -293,6 +433,8 @@ final class BooksmartUITests: XCTestCase {
     func testScrollPerformance_DISABLED() throws {
         throw XCTSkip("Disabled due to SwiftUI List automation limitations")
         
+        // Code below is unreachable due to throw above, but kept for reference
+        /*
         // Create multiple books for scrolling test
         for i in 1...10 {
             createTestBook(title: "Book \(i)", author: "Author \(i)")
@@ -306,6 +448,7 @@ final class BooksmartUITests: XCTestCase {
             booksList.swipeUp(velocity: .fast)
             booksList.swipeDown(velocity: .fast)
         }
+        */
     }
     
     // MARK: - Helper Methods
@@ -365,14 +508,8 @@ extension XCUIElement {
     
     func forceTapElement() {
         if exists {
-            // Try different approaches to tap the element
-            do {
-                // First try coordinate tap on the center
-                self.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
-            } catch {
-                // If that fails, try the regular tap
-                self.tap()
-            }
+            // Try coordinate tap on the center, fall back to regular tap
+            self.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         }
     }
 }

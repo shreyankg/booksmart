@@ -55,7 +55,9 @@ class BarcodeScannerViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        startScanning()
+        if AVCaptureDevice.authorizationStatus(for: .video) == .authorized {
+            startScanning()
+        }
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -64,6 +66,30 @@ class BarcodeScannerViewController: UIViewController {
     }
     
     private func setupCamera() {
+        let authorizationStatus = AVCaptureDevice.authorizationStatus(for: .video)
+        
+        switch authorizationStatus {
+        case .authorized:
+            configureCaptureSession()
+        case .notDetermined:
+            AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
+                DispatchQueue.main.async {
+                    if granted {
+                        self?.configureCaptureSession()
+                        self?.startScanning()
+                    } else {
+                        print("Camera access denied")
+                    }
+                }
+            }
+        case .denied, .restricted:
+            print("Camera access denied or restricted")
+        @unknown default:
+            print("Unknown camera authorization status")
+        }
+    }
+    
+    private func configureCaptureSession() {
         captureSession = AVCaptureSession()
         
         guard let videoCaptureDevice = AVCaptureDevice.default(for: .video) else {
